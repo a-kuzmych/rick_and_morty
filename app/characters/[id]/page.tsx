@@ -1,17 +1,41 @@
-export default async function CharacterPage({
-  params,
-}: {
-  params: { id: string };
-}) {
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+import { Metadata } from 'next';
+
+interface Character {
+  id: number;
+  name: string;
+  image: string;
+  status: string;
+  species: string;
+  gender: string;
+  origin: {
+    name: string;
+  };
+  location: {
+    name: string;
+  };
+}
+
+interface CharacterPageProps {
+  params: {
+    id: string;
+  };
+}
+
+export default async function CharacterPage({ params }: CharacterPageProps) {
   const response = await fetch(
     `https://rickandmortyapi.com/api/character/${params.id}`
   );
 
   if (!response.ok) {
-    return <div className="text-center text-red-500 text-2xl mt-10">Character not found</div>;
+    return (
+      <div className="text-center text-red-500 text-2xl mt-10">
+        Character not found
+      </div>
+    );
   }
 
-  const character = await response.json();
+  const character: Character = await response.json();
   const { name, image, status, species, gender, origin, location } = character;
 
   return (
@@ -20,6 +44,10 @@ export default async function CharacterPage({
         src={image}
         alt={`Image of ${name}`}
         className="w-72 h-72 object-cover rounded-lg shadow-md md:mr-8 mb-6 md:mb-0"
+        width={288}
+        height={288}
+        loading="lazy"
+        decoding="async"
       />
 
       <div className="flex flex-col space-y-4 text-gray-800">
