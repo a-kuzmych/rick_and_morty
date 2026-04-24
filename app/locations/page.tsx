@@ -2,9 +2,9 @@
 
 import { useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { SearchBar } from "../components/SearchBar";
-import { LocationsGrid } from "../components/Grid/LocationsGrid";
-import PaginationRounded from "../components/Pagination";
+import { SearchBar } from "../../components/SearchBar";
+import { LocationsGrid } from "../../components/Grid/LocationsGrid";
+import PaginationRounded from "../../components/Pagination";
 import { Location } from "../types/Location";
 
 export default function LocationsPage() {

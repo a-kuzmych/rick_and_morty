@@ -1,4 +1,4 @@
-import { Character } from "../../types/Character";
+import { Character } from "../../app/types/Character";
 import { CharacterCard } from "../Cards/CharacterCard";
 
 interface CharactersGridProps {

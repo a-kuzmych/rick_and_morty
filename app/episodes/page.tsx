@@ -2,9 +2,9 @@
 
 import { useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { SearchBar } from "../components/SearchBar";
-import { EpisodesGrid } from "../components/Grid/EpisodesGrid";
-import PaginationRounded from "../components/Pagination";
+import { SearchBar } from "../../components/SearchBar";
+import { EpisodesGrid } from "../../components/Grid/EpisodesGrid";
+import PaginationRounded from "../../components/Pagination";
 import { Episode } from "../types/Episode";
 
 export default function EpisodesPage() {

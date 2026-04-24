@@ -1,4 +1,4 @@
-import { Episode } from "../../types/Episode";
+import { Episode } from "../../app/types/Episode";
 import { EpisodeCard } from "../Cards/EpisodeCard";
 
 interface EpisodesGridProps {
