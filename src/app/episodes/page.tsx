@@ -2,10 +2,10 @@
 
 import { useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { SearchBar } from "../../components/SearchBar";
-import { EpisodesGrid } from "../../components/Grid/EpisodesGrid";
-import PaginationRounded from "../../components/Pagination";
-import { Episode } from "../types/Episode";
+import { SearchBar } from "@/components/ui/SearchBar";
+import { EpisodesGrid } from "@/components/features/episodes/EpisodesGrid";
+import PaginationRounded from "@/components/ui/Pagination";
+import { Episode } from "@/types/Episode";
 
 export default function EpisodesPage() {
   const router = useRouter();

@@ -1,5 +1,5 @@
-import { Location } from "../../app/types/Location";
-import { LocationCard } from "../Cards/LocationCard";
+import { Location } from "@/types/Location";
+import { LocationCard } from "@/components/features/locations/LocationCard";
 
 interface LocationsGridProps {
   locations: Location[];

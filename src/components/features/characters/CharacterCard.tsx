@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Character } from "../../types/Character";
+import { Character } from "@/types/Character";
 
 interface CharacterCardProps {
   character: Character;

@@ -1,5 +1,5 @@
-import { Episode } from "../../app/types/Episode";
-import { EpisodeCard } from "../Cards/EpisodeCard";
+import { Episode } from "@/types/Episode";
+import { EpisodeCard } from "@/components/features/episodes/EpisodeCard";
 
 interface EpisodesGridProps {
   episodes: Episode[];

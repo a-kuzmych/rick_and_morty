@@ -1,5 +1,5 @@
-import { Character } from "../../app/types/Character";
-import { CharacterCard } from "../Cards/CharacterCard";
+import { Character } from "@/types/Character";
+import { CharacterCard } from "@/components/features/characters/CharacterCard";
 
 interface CharactersGridProps {
   characters: Character[];

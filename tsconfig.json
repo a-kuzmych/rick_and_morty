@@ -18,17 +18,16 @@
         "name": "next"
       }
     ],
-    "baseUrl": "app", // додав базову директорію для alias
+    "baseUrl": ".",
     "paths": {
-      "@/*": ["*"] // alias для компонентів
+      "@/*": ["./src/*"]
     }
   },
   "include": [
     "next-env.d.ts",
     "**/*.ts",
     "**/*.tsx",
-    ".next/types/**/*.ts",
-    "app/**/*" // включає всі файли в src
+    ".next/types/**/*.ts"
   ],
   "exclude": ["node_modules"]
 }

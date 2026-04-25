@@ -2,11 +2,11 @@
 
 import { useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { SearchBar } from "../../components/SearchBar";
-import { FilterDropdown } from "../../components/FilterDropdown";
-import { CharactersGrid } from "../../components/Grid/CharactersGrid";
-import PaginationRounded from "../../components/Pagination";
-import { Character } from "../types/Character";
+import { SearchBar } from "@/components/ui/SearchBar";
+import { FilterDropdown } from "@/components/ui/FilterDropdown";
+import { CharactersGrid } from "@/components/features/characters/CharactersGrid";
+import PaginationRounded from "@/components/ui/Pagination";
+import { Character } from "@/types/Character";
 
 export default function CharactersPage() {
   const router = useRouter();
