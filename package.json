@@ -17,13 +17,9 @@
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.0",
     "@mui/material": "^6.3.0",
-    "@reduxjs/toolkit": "^2.5.0",
-    "jquery": "^3.7.1",
     "next": "^15.0.3",
-    "paginationjs": "^2.6.0",
     "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "react-redux": "^9.2.0"
+    "react-dom": "^18.2.0"
   },
   "devDependencies": {
     "@types/node": "^20.17.10",
