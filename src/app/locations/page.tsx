@@ -1,13 +1,13 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { SearchBar } from "@/components/ui/SearchBar";
 import { LocationsGrid } from "@/components/features/locations/LocationsGrid";
 import PaginationRounded from "@/components/ui/Pagination";
 import { Location } from "@/types/Location";
 
-export default function LocationsPage() {
+function LocationsContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -57,6 +57,7 @@ export default function LocationsPage() {
   return (
     <div className="p-6">
       <SearchBar
+        placeholder="Search locations..."
         value={searchQuery}
         onChange={(value) => {
           setSearchQuery(value);
@@ -76,5 +77,13 @@ export default function LocationsPage() {
         </>
       )}
     </div>
+  );
+}
+
+export default function LocationsPage() {
+  return (
+    <Suspense fallback={<p className="p-6 text-center">Loading...</p>}>
+      <LocationsContent />
+    </Suspense>
   );
 }

@@ -1,13 +1,13 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { SearchBar } from "@/components/ui/SearchBar";
 import { EpisodesGrid } from "@/components/features/episodes/EpisodesGrid";
 import PaginationRounded from "@/components/ui/Pagination";
 import { Episode } from "@/types/Episode";
 
-export default function EpisodesPage() {
+function EpisodesContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -57,6 +57,7 @@ export default function EpisodesPage() {
   return (
     <div className="p-6">
       <SearchBar
+        placeholder="Search episodes..."
         value={searchQuery}
         onChange={(value) => {
           setSearchQuery(value);
@@ -76,5 +77,13 @@ export default function EpisodesPage() {
         </>
       )}
     </div>
+  );
+}
+
+export default function EpisodesPage() {
+  return (
+    <Suspense fallback={<p className="p-6 text-center">Loading...</p>}>
+      <EpisodesContent />
+    </Suspense>
   );
 }

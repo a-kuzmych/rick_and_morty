@@ -17,14 +17,15 @@ interface Character {
 }
 
 interface CharacterPageProps {
-  params: {
+  params: Promise<{
     id: string;
-  };
+  }>;
 }
 
 export default async function CharacterPage({ params }: CharacterPageProps) {
+  const { id } = await params;
   const response = await fetch(
-    `https://rickandmortyapi.com/api/character/${params.id}`
+    `https://rickandmortyapi.com/api/character/${id}`
   );
 
   if (!response.ok) {
