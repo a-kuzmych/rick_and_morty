@@ -1,62 +1,81 @@
 import Image from "next/image";
 import Link from "next/link";
 
-const metadata = {
+const heroContent = {
   logo: {
     alt: "Rick and Morty",
     src: "/logo.svg",
   },
-  title: "Welcome to the Rick & Morty Universe!",
-  description: "Explore the adventures of the genius scientist Rick Sanchez and his kind-hearted but easily influenced grandson Morty. Discover characters, locations, episodes, and more from this thrilling animated series. Get ready for interdimensional travel, mind-bending plots, and cosmic humor!",
+  titleStart: "Welcome to the Rick & Morty ",
+  titleAccent: "Universe!",
+  tagline: "Wubba Lubba Dub Dub!",
+  caption: "Characters, locations, episodes and much more.",
   image: {
     alt: "Highlight image",
     src: "/HighlightImage.png",
-  }
+  },
 };
 
 export default function Home() {
   return (
     <section className="bg-black text-white min-h-screen flex items-stretch overflow-hidden">
-      <div className="container mx-auto px-6 grid md:grid-cols-2 items-stretch">
-        
-        <div className="flex flex-col justify-start pt-12 md:pt-24 space-y-6 z-10">
-          <div className="relative w-[280px] h-[80px]">
+      <div className="mx-auto w-full max-w-[1920px] px-6 md:px-12 lg:px-[7%] xl:px-[10.9%] grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-stretch gap-10 lg:gap-12">
+        <div className="flex flex-col justify-between gap-12 pt-12 pb-6 lg:py-[112px] z-10">
+          <div className="relative w-full max-w-[397px] aspect-[397/116]">
             <Image
-              src={metadata.logo.src}
-              alt={metadata.logo.alt}
+              src={heroContent.logo.src}
+              alt={heroContent.logo.alt}
               fill
               className="object-contain object-left"
               priority
             />
           </div>
 
-          <h1 className="text-4xl md:text-6xl font-bold leading-tight uppercase tracking-tighter">
-            {metadata.title}
-          </h1>
+          <div className="space-y-6 max-w-[539px]">
+            <h1 className="text-4xl sm:text-5xl xl:text-[72px] font-bold leading-tight xl:leading-[87px]">
+              {heroContent.titleStart}
+              <span className="text-[#11B0C8]">{heroContent.titleAccent}</span>
+            </h1>
 
-          <nav>
-            <ul className="flex space-x-8 text-sm md:text-base font-medium uppercase tracking-widest text-cyan-400">
-              <li><Link href="#" className="hover:text-white transition-colors">Characters</Link></li>
-              <li><Link href="#" className="hover:text-white transition-colors">Locations</Link></li>
-              <li><Link href="#" className="hover:text-white transition-colors">Episodes</Link></li>
-            </ul>
-          </nav>
+            <p className="text-xl xl:text-[24px] leading-[29px] text-[#44C765]">
+              {heroContent.tagline}
+            </p>
 
-          <p className="text-lg text-gray-400 leading-relaxed max-w-lg pt-4">
-            {metadata.description}
+            <nav>
+              <ul className="flex flex-wrap gap-x-8 gap-y-3 text-sm md:text-base font-medium uppercase tracking-widest text-[#11B0C8]">
+                <li>
+                  <Link href="/characters" className="hover:text-white transition-colors">
+                    Characters
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/locations" className="hover:text-white transition-colors">
+                    Locations
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/episodes" className="hover:text-white transition-colors">
+                    Episodes
+                  </Link>
+                </li>
+              </ul>
+            </nav>
+          </div>
+
+          <p className="text-xl xl:text-[24px] leading-[29px] text-white max-w-[397px]">
+            {heroContent.caption}
           </p>
         </div>
 
-        <div className="relative w-full min-h-[50vh] md:min-h-full">
+        <div className="relative w-full max-w-[773px] min-h-[420px] lg:min-h-full lg:justify-self-end">
           <Image
-            src={metadata.image.src}
-            alt={metadata.image.alt}
+            src={heroContent.image.src}
+            alt={heroContent.image.alt}
             fill
-            className="object-cover md:object-right-bottom"
+            className="object-cover opacity-80"
             priority
           />
         </div>
-
       </div>
     </section>
   );

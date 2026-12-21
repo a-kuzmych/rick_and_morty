@@ -1,12 +1,18 @@
+import { Inter } from "next/font/google";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import "@/app/globals.css";
 
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+});
+
 export const metadata = {
-  title: 'Rick and Morty app',
-  description: 'Explore the Rick and Morty universe',
+  title: "Rick and Morty app",
+  description: "Explore the Rick and Morty universe",
   icons: {
-    icon: '/favicon.svg'
+    icon: "/favicon.svg",
   },
 };
 
@@ -17,10 +23,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="min-h-screen flex flex-col">
-        <Header />
-<main className="flex-1">{children}</main>
-<Footer />
+      <body className={`${inter.className} min-h-screen flex flex-col`}>
+        <main className="flex-1">{children}</main>
       </body>
     </html>
   );
