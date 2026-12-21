@@ -14,7 +14,7 @@ export default function LayoutShell({
   children,
 }: LayoutShellProps) {
   const pathname = usePathname();
-  const hideHeader = pathname === "/" || pathname === "/characters";
+  const hideHeader = pathname === "/" || pathname.startsWith("/characters");
   const hideFooter = pathname === "/";
 
   return (
