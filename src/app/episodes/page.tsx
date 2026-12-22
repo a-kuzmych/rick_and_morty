@@ -2,8 +2,6 @@
 
 import { useState, useEffect, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import Link from 'next/link';
-import Image from 'next/image';
 import { SearchBar } from '@/components/ui/SearchBar';
 import { EpisodesGrid } from '@/components/features/episodes/EpisodesGrid';
 import PaginationRounded from '@/components/ui/Pagination';
@@ -73,7 +71,7 @@ function EpisodesContent() {
     <div className="min-h-screen bg-[#1E1E20] text-white">
       {/* Top logo bar + Featured episode */}
       <section className="mx-auto max-w-[1280px] px-6 pb-14 pt-8 md:px-10">
- 
+
         {featuredEpisode && (
           <div className="flex flex-col gap-5 py-4">
             <PlayIcon className="h-11 w-11 text-white" />
