@@ -44,7 +44,7 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-[#9CA3AF] sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 Rick and Morty App</p>
+          <p>© {new Date().getFullYear()} Rick and Morty App</p>
           <p>
             Powered by{' '}
             <a
