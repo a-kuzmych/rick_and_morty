@@ -1,5 +1,5 @@
-import { Location } from "@/types/Location";
-import { LocationCard } from "@/components/features/locations/LocationCard";
+import { Location } from '@/types/Location';
+import { LocationCard } from '@/components/features/locations/LocationCard';
 
 interface LocationsGridProps {
   locations: Location[];
@@ -13,8 +13,8 @@ export function LocationsGrid({
   onSelectLocation,
 }: LocationsGridProps) {
   return (
-    <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-5 gap-4">
-      {locations.map((location) => (
+    <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-5">
+      {locations.map(location => (
         <LocationCard
           key={location.id}
           location={location}

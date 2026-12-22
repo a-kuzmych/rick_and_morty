@@ -1,7 +1,7 @@
-import { Metadata } from "next";
-import Link from "next/link";
-import Image from "next/image";
-import { Character } from "@/types/Character";
+import { Metadata } from 'next';
+import Link from 'next/link';
+import Image from 'next/image';
+import { Character } from '@/types/Character';
 
 interface EpisodeItem {
   id: number;
@@ -18,14 +18,14 @@ interface CharacterPageProps {
 
 function getStatusColor(status: string) {
   const normalized = status.toLowerCase();
-  if (normalized === "alive") return "text-[#44C765]";
-  if (normalized === "dead") return "text-red-400";
-  return "text-gray-400";
+  if (normalized === 'alive') return 'text-[#44C765]';
+  if (normalized === 'dead') return 'text-red-400';
+  return 'text-gray-400';
 }
 
 async function getCharacter(id: string): Promise<Character | null> {
   const response = await fetch(
-    `https://rickandmortyapi.com/api/character/${id}`
+    `https://rickandmortyapi.com/api/character/${id}`,
   );
 
   if (!response.ok) return null;
@@ -34,13 +34,13 @@ async function getCharacter(id: string): Promise<Character | null> {
 
 async function getEpisodes(episodeUrls: string[]): Promise<EpisodeItem[]> {
   const episodeIds = episodeUrls
-    .map((url) => url.split("/").pop())
+    .map(url => url.split('/').pop())
     .filter((epId): epId is string => Boolean(epId));
 
   if (episodeIds.length === 0) return [];
 
   const response = await fetch(
-    `https://rickandmortyapi.com/api/episode/${episodeIds.join(",")}`
+    `https://rickandmortyapi.com/api/episode/${episodeIds.join(',')}`,
   );
 
   if (!response.ok) return [];
@@ -57,7 +57,7 @@ export async function generateMetadata({
 
   if (!character) {
     return {
-      title: "Character not found | Rick and Morty App",
+      title: 'Character not found | Rick and Morty App',
     };
   }
 
@@ -74,9 +74,9 @@ export default async function CharacterPage({ params }: CharacterPageProps) {
   if (!character) {
     return (
       <div className="min-h-screen bg-[#1E1E20] text-white">
-        <div className="mx-auto max-w-[1280px] px-6 md:px-10 pt-8 pb-20">
+        <div className="mx-auto max-w-[1280px] px-6 pb-20 pt-8 md:px-10">
           <div className="mb-16 flex items-center justify-between gap-4">
-            <Link href="/" className="relative block w-[170px] h-[50px]">
+            <Link href="/" className="relative block h-[50px] w-[170px]">
               <Image
                 src="/logo.svg"
                 alt="Rick and Morty"
@@ -113,9 +113,9 @@ export default async function CharacterPage({ params }: CharacterPageProps) {
   return (
     <div className="min-h-screen bg-[#1E1E20] text-white">
       {/* Top Bar + Character Details */}
-      <section className="mx-auto max-w-[1280px] px-6 md:px-10 pt-8 pb-14">
+      <section className="mx-auto max-w-[1280px] px-6 pb-14 pt-8 md:px-10">
         <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
-          <Link href="/" className="relative block w-[170px] h-[50px]">
+          <Link href="/" className="relative block h-[50px] w-[170px]">
             <Image
               src="/logo.svg"
               alt="Rick and Morty"
@@ -144,13 +144,13 @@ export default async function CharacterPage({ params }: CharacterPageProps) {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[340px_minmax(0,1fr)_auto] gap-8 lg:gap-10 items-start lg:items-end">
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[340px_minmax(0,1fr)_auto] lg:items-end lg:gap-10">
           {/* Portrait */}
-          <div className="w-full max-w-[340px] aspect-[4/4.4] rounded-2xl overflow-hidden bg-[#2D2D30]">
+          <div className="aspect-[4/4.4] w-full max-w-[340px] overflow-hidden rounded-2xl bg-[#2D2D30]">
             <img
               src={image}
               alt={`Image of ${name}`}
-              className="w-full h-full object-cover"
+              className="h-full w-full object-cover"
               width={340}
               height={374}
               decoding="async"
@@ -159,13 +159,13 @@ export default async function CharacterPage({ params }: CharacterPageProps) {
 
           {/* Info */}
           <div className="flex flex-col gap-5 lg:self-center">
-            <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-white">
+            <h1 className="text-4xl font-bold tracking-tight text-white md:text-5xl">
               {name}
             </h1>
 
-            <div className="flex items-center gap-2.5 text-base md:text-lg text-[#E5E5E5]">
+            <div className="flex items-center gap-2.5 text-base text-[#E5E5E5] md:text-lg">
               <svg
-                className="w-5 h-5 shrink-0 text-white"
+                className="h-5 w-5 shrink-0 text-white"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -177,15 +177,15 @@ export default async function CharacterPage({ params }: CharacterPageProps) {
                 <path d="m10 9 5 3-5 3V9Z" />
               </svg>
               <span>
-                Appeared in {episode.length}{" "}
-                {episode.length === 1 ? "episode" : "episodes"}
+                Appeared in {episode.length}{' '}
+                {episode.length === 1 ? 'episode' : 'episodes'}
               </span>
             </div>
 
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-base text-[#E5E5E5]">
               <span className="inline-flex items-center gap-2">
                 <svg
-                  className={`w-5 h-5 shrink-0 ${getStatusColor(status)}`}
+                  className={`h-5 w-5 shrink-0 ${getStatusColor(status)}`}
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -200,7 +200,7 @@ export default async function CharacterPage({ params }: CharacterPageProps) {
 
               <span className="inline-flex items-center gap-2">
                 <svg
-                  className="w-5 h-5 shrink-0 text-white"
+                  className="h-5 w-5 shrink-0 text-white"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -216,7 +216,7 @@ export default async function CharacterPage({ params }: CharacterPageProps) {
 
               <span className="inline-flex items-center gap-2">
                 <svg
-                  className="w-5 h-5 shrink-0 text-white"
+                  className="h-5 w-5 shrink-0 text-white"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -236,7 +236,7 @@ export default async function CharacterPage({ params }: CharacterPageProps) {
           <div className="grid grid-cols-2 gap-4 lg:w-[360px]">
             <div className="flex flex-col items-center justify-between gap-4 rounded-2xl bg-[#2D2D30] p-5 text-center">
               <svg
-                className="w-9 h-9 text-white"
+                className="h-9 w-9 text-white"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -252,9 +252,9 @@ export default async function CharacterPage({ params }: CharacterPageProps) {
                 />
               </svg>
 
-              <div className="space-y-1 min-w-0 w-full">
+              <div className="w-full min-w-0 space-y-1">
                 <p className="text-xs text-[#9CA3AF]">Origin</p>
-                <p className="text-sm font-medium text-[#11B0C8] line-clamp-2">
+                <p className="line-clamp-2 text-sm font-medium text-[#11B0C8]">
                   {origin.name}
                 </p>
               </div>
@@ -264,7 +264,7 @@ export default async function CharacterPage({ params }: CharacterPageProps) {
                 className="inline-flex items-center gap-1.5 rounded-full bg-[#11B0C8] px-4 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[#0e96ab]"
               >
                 <svg
-                  className="w-3.5 h-3.5"
+                  className="h-3.5 w-3.5"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -279,7 +279,7 @@ export default async function CharacterPage({ params }: CharacterPageProps) {
 
             <div className="flex flex-col items-center justify-between gap-4 rounded-2xl bg-[#2D2D30] p-5 text-center">
               <svg
-                className="w-9 h-9 text-white"
+                className="h-9 w-9 text-white"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -291,9 +291,9 @@ export default async function CharacterPage({ params }: CharacterPageProps) {
                 <circle cx="12" cy="10" r="2.5" />
               </svg>
 
-              <div className="space-y-1 min-w-0 w-full">
+              <div className="w-full min-w-0 space-y-1">
                 <p className="text-xs text-[#9CA3AF]">Location</p>
-                <p className="text-sm font-medium text-white line-clamp-2">
+                <p className="line-clamp-2 text-sm font-medium text-white">
                   {location.name}
                 </p>
               </div>
@@ -303,7 +303,7 @@ export default async function CharacterPage({ params }: CharacterPageProps) {
                 className="inline-flex items-center gap-1.5 rounded-full bg-[#11B0C8] px-4 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[#0e96ab]"
               >
                 <svg
-                  className="w-3.5 h-3.5"
+                  className="h-3.5 w-3.5"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -323,11 +323,11 @@ export default async function CharacterPage({ params }: CharacterPageProps) {
       <div className="h-[2px] w-full bg-[#11B0C8]" />
 
       {/* Episodes Section */}
-      <section className="mx-auto max-w-[1280px] px-6 md:px-10 py-12">
+      <section className="mx-auto max-w-[1280px] px-6 py-12 md:px-10">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <svg
-              className="w-8 h-8 text-white"
+              className="h-8 w-8 text-white"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -355,8 +355,8 @@ export default async function CharacterPage({ params }: CharacterPageProps) {
         </div>
 
         {episodes.length > 0 ? (
-          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-            {episodes.map((ep) => (
+          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {episodes.map(ep => (
               <li
                 key={ep.id}
                 className="flex flex-col justify-between gap-4 rounded-2xl border border-transparent bg-[#2D2D30] p-5 transition-colors hover:border-[#11B0C8]"
@@ -365,7 +365,7 @@ export default async function CharacterPage({ params }: CharacterPageProps) {
                   <span className="inline-block rounded-full bg-[#11B0C8]/15 px-3 py-1 text-xs font-semibold tracking-wide text-[#11B0C8]">
                     {ep.episode}
                   </span>
-                  <h3 className="text-base font-bold leading-snug text-white line-clamp-2">
+                  <h3 className="line-clamp-2 text-base font-bold leading-snug text-white">
                     {ep.name}
                   </h3>
                 </div>

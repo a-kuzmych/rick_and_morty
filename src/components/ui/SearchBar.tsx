@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect } from 'react';
 
 interface SearchBarProps {
   value: string;
@@ -34,7 +34,7 @@ export function SearchBar({ value, placeholder, onChange }: SearchBarProps) {
       <input
         type="text"
         value={localValue}
-        onChange={(e) => setLocalValue(e.target.value)}
+        onChange={e => setLocalValue(e.target.value)}
         placeholder={placeholder}
         className="w-full rounded-full border border-[#454549] bg-[#2D2D30] py-2 pl-10 pr-4 text-sm text-white placeholder-[#9CA3AF] transition-colors focus:border-[#11B0C8] focus:outline-none focus:ring-1 focus:ring-[#11B0C8]"
       />

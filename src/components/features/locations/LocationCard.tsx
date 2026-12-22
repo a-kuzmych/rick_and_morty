@@ -1,4 +1,4 @@
-import { Location } from "@/types/Location";
+import { Location } from '@/types/Location';
 
 interface LocationCardProps {
   location: Location;
@@ -14,8 +14,8 @@ export function LocationCard({
   return (
     <li
       onClick={() => onSelect(location)}
-      className={`group flex flex-col items-center justify-between gap-4 rounded-2xl bg-[#2D2D30] p-5 text-center cursor-pointer transition-all hover:ring-1 hover:ring-[#11B0C8] ${
-        isSelected ? "ring-2 ring-[#11B0C8]" : "ring-1 ring-transparent"
+      className={`group flex cursor-pointer flex-col items-center justify-between gap-4 rounded-2xl bg-[#2D2D30] p-5 text-center transition-all hover:ring-1 hover:ring-[#11B0C8] ${
+        isSelected ? 'ring-2 ring-[#11B0C8]' : 'ring-1 ring-transparent'
       }`}
     >
       <svg
@@ -26,16 +26,10 @@ export function LocationCard({
         strokeWidth="1.6"
       >
         <circle cx="12" cy="12" r="6" />
-        <ellipse
-          cx="12"
-          cy="12"
-          rx="11"
-          ry="4"
-          transform="rotate(-22 12 12)"
-        />
+        <ellipse cx="12" cy="12" rx="11" ry="4" transform="rotate(-22 12 12)" />
       </svg>
 
-      <div className="min-w-0 w-full space-y-1">
+      <div className="w-full min-w-0 space-y-1">
         <p className="truncate text-xs text-[#E5E5E5]" title={location.type}>
           {location.type}
         </p>
@@ -49,14 +43,14 @@ export function LocationCard({
 
       <button
         type="button"
-        onClick={(e) => {
+        onClick={e => {
           e.stopPropagation();
           onSelect(location);
         }}
-        className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors ${
+        className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
           isSelected
-            ? "bg-[#11B0C8] text-white hover:bg-[#0e96ab]"
-            : "bg-[#3A3A3E] text-white hover:bg-[#11B0C8]"
+            ? 'bg-[#11B0C8] text-white hover:bg-[#0e96ab]'
+            : 'bg-[#3A3A3E] text-white hover:bg-[#11B0C8]'
         }`}
       >
         <svg

@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import {
   createContext,
@@ -6,7 +6,7 @@ import {
   useContext,
   useEffect,
   useState,
-} from "react";
+} from 'react';
 
 export interface FavoriteCharacter {
   id: number;
@@ -47,7 +47,7 @@ interface FavoritesContextValue {
   toggleLocation: (location: FavoriteLocation) => void;
 }
 
-const STORAGE_KEY = "rick_and_morty_favorites";
+const STORAGE_KEY = 'rick_and_morty_favorites';
 
 const EMPTY_STATE: FavoritesState = {
   characters: [],
@@ -89,54 +89,54 @@ export function FavoritesProvider({ children }: { children: React.ReactNode }) {
   }, [favorites, isHydrated]);
 
   const toggleCharacter = useCallback((character: FavoriteCharacter) => {
-    setFavorites((prev) => {
-      const exists = prev.characters.some((item) => item.id === character.id);
+    setFavorites(prev => {
+      const exists = prev.characters.some(item => item.id === character.id);
       return {
         ...prev,
         characters: exists
-          ? prev.characters.filter((item) => item.id !== character.id)
+          ? prev.characters.filter(item => item.id !== character.id)
           : [...prev.characters, character],
       };
     });
   }, []);
 
   const toggleEpisode = useCallback((episode: FavoriteEpisode) => {
-    setFavorites((prev) => {
-      const exists = prev.episodes.some((item) => item.id === episode.id);
+    setFavorites(prev => {
+      const exists = prev.episodes.some(item => item.id === episode.id);
       return {
         ...prev,
         episodes: exists
-          ? prev.episodes.filter((item) => item.id !== episode.id)
+          ? prev.episodes.filter(item => item.id !== episode.id)
           : [...prev.episodes, episode],
       };
     });
   }, []);
 
   const toggleLocation = useCallback((location: FavoriteLocation) => {
-    setFavorites((prev) => {
-      const exists = prev.locations.some((item) => item.id === location.id);
+    setFavorites(prev => {
+      const exists = prev.locations.some(item => item.id === location.id);
       return {
         ...prev,
         locations: exists
-          ? prev.locations.filter((item) => item.id !== location.id)
+          ? prev.locations.filter(item => item.id !== location.id)
           : [...prev.locations, location],
       };
     });
   }, []);
 
   const isCharacterFavorite = useCallback(
-    (id: number) => favorites.characters.some((item) => item.id === id),
-    [favorites.characters]
+    (id: number) => favorites.characters.some(item => item.id === id),
+    [favorites.characters],
   );
 
   const isEpisodeFavorite = useCallback(
-    (id: number) => favorites.episodes.some((item) => item.id === id),
-    [favorites.episodes]
+    (id: number) => favorites.episodes.some(item => item.id === id),
+    [favorites.episodes],
   );
 
   const isLocationFavorite = useCallback(
-    (id: number) => favorites.locations.some((item) => item.id === id),
-    [favorites.locations]
+    (id: number) => favorites.locations.some(item => item.id === id),
+    [favorites.locations],
   );
 
   const totalCount =
@@ -165,7 +165,7 @@ export function FavoritesProvider({ children }: { children: React.ReactNode }) {
 export function useFavorites() {
   const context = useContext(FavoritesContext);
   if (!context) {
-    throw new Error("useFavorites must be used within a FavoritesProvider");
+    throw new Error('useFavorites must be used within a FavoritesProvider');
   }
   return context;
 }

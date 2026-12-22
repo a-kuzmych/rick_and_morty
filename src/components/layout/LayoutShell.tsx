@@ -1,6 +1,6 @@
-"use client";
+'use client';
 
-import { usePathname } from "next/navigation";
+import { usePathname } from 'next/navigation';
 
 type LayoutShellProps = {
   header: React.ReactNode;
@@ -14,7 +14,7 @@ export default function LayoutShell({
   children,
 }: LayoutShellProps) {
   const pathname = usePathname();
-  const isHomePage = pathname === "/";
+  const isHomePage = pathname === '/';
 
   return (
     <>

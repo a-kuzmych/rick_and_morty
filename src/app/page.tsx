@@ -1,48 +1,48 @@
-import Image from "next/image";
-import Link from "next/link";
+import Image from 'next/image';
+import Link from 'next/link';
 
 type NavItem = {
   href: string;
   label: string;
-  icon: "characters" | "locations" | "episodes";
+  icon: 'characters' | 'locations' | 'episodes';
   primary?: boolean;
 };
 
 const heroContent = {
   logo: {
-    alt: "Rick and Morty",
-    src: "/logo.svg",
+    alt: 'Rick and Morty',
+    src: '/logo.svg',
   },
-  titleStart: "Welcome to the Rick & Morty ",
-  titleAccent: "Universe!",
-  tagline: "Wubba Lubba Dub Dub!",
-  caption: "Characters, locations, episodes and much more.",
+  titleStart: 'Welcome to the Rick & Morty ',
+  titleAccent: 'Universe!',
+  tagline: 'Wubba Lubba Dub Dub!',
+  caption: 'Characters, locations, episodes and much more.',
   image: {
-    alt: "Highlight image",
-    src: "/HighlightImage.png",
+    alt: 'Highlight image',
+    src: '/HighlightImage.png',
   },
   navLinks: [
     {
-      href: "/characters",
-      label: "Characters",
-      icon: "characters",
+      href: '/characters',
+      label: 'Characters',
+      icon: 'characters',
       primary: true,
     },
     {
-      href: "/locations",
-      label: "Locations",
-      icon: "locations",
+      href: '/locations',
+      label: 'Locations',
+      icon: 'locations',
     },
     {
-      href: "/episodes",
-      label: "Episodes",
-      icon: "episodes",
+      href: '/episodes',
+      label: 'Episodes',
+      icon: 'episodes',
     },
   ] satisfies NavItem[],
 };
 
-function NavIcon({ type }: { type: NavItem["icon"] }) {
-  if (type === "characters") {
+function NavIcon({ type }: { type: NavItem['icon'] }) {
+  if (type === 'characters') {
     return (
       <svg
         className="h-5 w-5 shrink-0"
@@ -60,7 +60,7 @@ function NavIcon({ type }: { type: NavItem["icon"] }) {
     );
   }
 
-  if (type === "locations") {
+  if (type === 'locations') {
     return (
       <svg
         className="h-5 w-5 shrink-0"
@@ -95,10 +95,10 @@ function NavIcon({ type }: { type: NavItem["icon"] }) {
 
 export default function Home() {
   return (
-    <section className="bg-black text-white min-h-screen flex items-stretch overflow-hidden">
-      <div className="mx-auto w-full max-w-[1920px] px-6 md:px-12 lg:px-[7%] xl:px-[10.9%] grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-stretch gap-10 lg:gap-12">
-        <div className="flex flex-col justify-between gap-12 pt-12 pb-6 lg:py-[112px] z-10">
-          <div className="relative w-full max-w-[397px] aspect-[397/116]">
+    <section className="flex min-h-screen items-stretch overflow-hidden bg-black text-white">
+      <div className="mx-auto grid w-full max-w-[1920px] items-stretch gap-10 px-6 md:px-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12 lg:px-[7%] xl:px-[10.9%]">
+        <div className="z-10 flex flex-col justify-between gap-12 pb-6 pt-12 lg:py-[112px]">
+          <div className="relative aspect-[397/116] w-full max-w-[397px]">
             <Image
               src={heroContent.logo.src}
               alt={heroContent.logo.alt}
@@ -108,33 +108,33 @@ export default function Home() {
             />
           </div>
 
-          <div className="space-y-6 max-w-[600px]">
-            <h1 className="max-w-[539px] text-4xl sm:text-5xl xl:text-[72px] font-bold leading-tight xl:leading-[87px]">
+          <div className="max-w-[600px] space-y-6">
+            <h1 className="max-w-[539px] text-4xl font-bold leading-tight sm:text-5xl xl:text-[72px] xl:leading-[87px]">
               {heroContent.titleStart}
               <span className="text-[#11B0C8]">{heroContent.titleAccent}</span>
             </h1>
 
-            <p className="text-xl xl:text-[24px] leading-[29px] text-[#44C765]">
+            <p className="text-xl leading-[29px] text-[#44C765] xl:text-[24px]">
               {heroContent.tagline}
             </p>
 
             <nav aria-label="Main sections" className="pt-2">
               <ul className="flex flex-wrap gap-3">
-                {heroContent.navLinks.map((item) => (
+                {heroContent.navLinks.map(item => (
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className={`group inline-flex items-center gap-2.5 whitespace-nowrap rounded-full border px-5 py-3 text-sm sm:text-base font-semibold transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#11B0C8] focus-visible:ring-offset-2 focus-visible:ring-offset-black ${
+                      className={`group inline-flex items-center gap-2.5 whitespace-nowrap rounded-full border px-5 py-3 text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#11B0C8] focus-visible:ring-offset-2 focus-visible:ring-offset-black sm:text-base ${
                         item.primary
-                          ? "border-[#11B0C8] bg-[#11B0C8] text-white shadow-[0_0_20px_rgba(17,176,200,0.28)] hover:border-[#0e96ab] hover:bg-[#0e96ab] hover:shadow-[0_0_28px_rgba(17,176,200,0.5)]"
-                          : "border-[#11B0C8]/50 bg-[#1E1E20] text-white hover:border-[#11B0C8] hover:bg-[#11B0C8]/15 hover:shadow-[0_0_20px_rgba(17,176,200,0.25)]"
+                          ? 'border-[#11B0C8] bg-[#11B0C8] text-white shadow-[0_0_20px_rgba(17,176,200,0.28)] hover:border-[#0e96ab] hover:bg-[#0e96ab] hover:shadow-[0_0_28px_rgba(17,176,200,0.5)]'
+                          : 'border-[#11B0C8]/50 bg-[#1E1E20] text-white hover:border-[#11B0C8] hover:bg-[#11B0C8]/15 hover:shadow-[0_0_20px_rgba(17,176,200,0.25)]'
                       }`}
                     >
                       <span
                         className={
                           item.primary
-                            ? "text-white"
-                            : "text-[#11B0C8] transition-colors duration-200 group-hover:text-white"
+                            ? 'text-white'
+                            : 'text-[#11B0C8] transition-colors duration-200 group-hover:text-white'
                         }
                       >
                         <NavIcon type={item.icon} />
@@ -159,12 +159,12 @@ export default function Home() {
             </nav>
           </div>
 
-          <p className="text-xl xl:text-[24px] leading-[29px] text-white max-w-[397px]">
+          <p className="max-w-[397px] text-xl leading-[29px] text-white xl:text-[24px]">
             {heroContent.caption}
           </p>
         </div>
 
-        <div className="relative w-full max-w-[773px] min-h-[420px] lg:min-h-full lg:justify-self-end">
+        <div className="relative min-h-[420px] w-full max-w-[773px] lg:min-h-full lg:justify-self-end">
           <Image
             src={heroContent.image.src}
             alt={heroContent.image.alt}

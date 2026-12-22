@@ -1,18 +1,18 @@
-"use client";
+'use client';
 
-import Link from "next/link";
-import Image from "next/image";
+import Link from 'next/link';
+import Image from 'next/image';
 
 export default function Footer() {
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <footer className="bg-[#1E1E20] text-white border-t border-white/10">
-      <div className="mx-auto max-w-[1280px] px-6 md:px-10 py-10">
+    <footer className="border-t border-white/10 bg-[#1E1E20] text-white">
+      <div className="mx-auto max-w-[1280px] px-6 py-10 md:px-10">
         <div className="flex items-center justify-between gap-4 pb-8">
-          <Link href="/" className="relative block w-[150px] h-[44px]">
+          <Link href="/" className="relative block h-[44px] w-[150px]">
             <Image
               src="/logo.svg"
               alt="Rick and Morty"
@@ -46,7 +46,7 @@ export default function Footer() {
         <div className="flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-[#9CA3AF] sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 Rick and Morty App</p>
           <p>
-            Powered by{" "}
+            Powered by{' '}
             <a
               href="https://rickandmortyapi.com/"
               target="_blank"

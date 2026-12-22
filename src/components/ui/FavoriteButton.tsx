@@ -1,29 +1,29 @@
-"use client";
+'use client';
 
 import {
   FavoriteCharacter,
   FavoriteEpisode,
   FavoriteLocation,
   useFavorites,
-} from "@/context/FavoritesContext";
+} from '@/context/FavoritesContext';
 
 type FavoriteButtonProps = (
-  | { type: "character"; item: FavoriteCharacter }
-  | { type: "episode"; item: FavoriteEpisode }
-  | { type: "location"; item: FavoriteLocation }
+  | { type: 'character'; item: FavoriteCharacter }
+  | { type: 'episode'; item: FavoriteEpisode }
+  | { type: 'location'; item: FavoriteLocation }
 ) & {
-  size?: "sm" | "md" | "lg";
+  size?: 'sm' | 'md' | 'lg';
   className?: string;
 };
 
 const ICON_SIZES = {
-  sm: "h-5 w-5",
-  md: "h-6 w-6",
-  lg: "h-8 w-8",
+  sm: 'h-5 w-5',
+  md: 'h-6 w-6',
+  lg: 'h-8 w-8',
 };
 
 export function FavoriteButton(props: FavoriteButtonProps) {
-  const { size = "md", className = "" } = props;
+  const { size = 'md', className = '' } = props;
   const {
     isCharacterFavorite,
     isEpisodeFavorite,
@@ -34,9 +34,9 @@ export function FavoriteButton(props: FavoriteButtonProps) {
   } = useFavorites();
 
   const isActive =
-    props.type === "character"
+    props.type === 'character'
       ? isCharacterFavorite(props.item.id)
-      : props.type === "episode"
+      : props.type === 'episode'
         ? isEpisodeFavorite(props.item.id)
         : isLocationFavorite(props.item.id);
 
@@ -44,9 +44,9 @@ export function FavoriteButton(props: FavoriteButtonProps) {
     e.preventDefault();
     e.stopPropagation();
 
-    if (props.type === "character") {
+    if (props.type === 'character') {
       toggleCharacter(props.item);
-    } else if (props.type === "episode") {
+    } else if (props.type === 'episode') {
       toggleEpisode(props.item);
     } else {
       toggleLocation(props.item);
@@ -63,13 +63,13 @@ export function FavoriteButton(props: FavoriteButtonProps) {
           ? `Remove ${props.item.name} from favorites`
           : `Add ${props.item.name} to favorites`
       }
-      title={isActive ? "Remove from favorites" : "Add to favorites"}
-      className={`inline-flex shrink-0 items-center justify-center rounded-full p-1 text-[#11B0C8] transition-transform duration-150 hover:scale-110 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#11B0C8] ${className}`}
+      title={isActive ? 'Remove from favorites' : 'Add to favorites'}
+      className={`inline-flex shrink-0 items-center justify-center rounded-full p-1 text-[#11B0C8] transition-transform duration-150 hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#11B0C8] active:scale-95 ${className}`}
     >
       <svg
         className={ICON_SIZES[size]}
         viewBox="0 0 24 24"
-        fill={isActive ? "currentColor" : "none"}
+        fill={isActive ? 'currentColor' : 'none'}
         stroke="currentColor"
         strokeWidth="1.9"
         strokeLinecap="round"

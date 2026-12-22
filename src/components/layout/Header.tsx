@@ -1,17 +1,17 @@
-"use client";
+'use client';
 
-import { useEffect, useState } from "react";
-import Link from "next/link";
-import Image from "next/image";
-import { usePathname } from "next/navigation";
-import { useFavorites } from "@/context/FavoritesContext";
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
+import { usePathname } from 'next/navigation';
+import { useFavorites } from '@/context/FavoritesContext';
 
-type TabKey = "characters" | "episodes" | "locations";
+type TabKey = 'characters' | 'episodes' | 'locations';
 
 const NAV_LINKS = [
-  { href: "/characters", label: "Characters" },
-  { href: "/episodes", label: "Episodes" },
-  { href: "/locations", label: "Locations" },
+  { href: '/characters', label: 'Characters' },
+  { href: '/episodes', label: 'Episodes' },
+  { href: '/locations', label: 'Locations' },
 ];
 
 export default function Header() {
@@ -25,35 +25,35 @@ export default function Header() {
   } = useFavorites();
 
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState<TabKey>("characters");
+  const [activeTab, setActiveTab] = useState<TabKey>('characters');
 
   useEffect(() => {
     if (!isDrawerOpen) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setIsDrawerOpen(false);
+      if (e.key === 'Escape') setIsDrawerOpen(false);
     };
 
     const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", handleKeyDown);
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
 
     return () => {
       document.body.style.overflow = prevOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener('keydown', handleKeyDown);
     };
   }, [isDrawerOpen]);
 
   const tabItems: { key: TabKey; label: string; count: number }[] = [
     {
-      key: "characters",
-      label: "Characters",
+      key: 'characters',
+      label: 'Characters',
       count: favorites.characters.length,
     },
-    { key: "episodes", label: "Episodes", count: favorites.episodes.length },
+    { key: 'episodes', label: 'Episodes', count: favorites.episodes.length },
     {
-      key: "locations",
-      label: "Locations",
+      key: 'locations',
+      label: 'Locations',
       count: favorites.locations.length,
     },
   ];
@@ -61,11 +61,11 @@ export default function Header() {
   return (
     <>
       <header className="bg-[#1E1E20] text-white">
-        <div className="mx-auto max-w-[1280px] px-6 md:px-10 pt-8 pb-4">
+        <div className="mx-auto max-w-[1280px] px-6 pb-4 pt-8 md:px-10">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <Link
               href="/"
-              className="relative block h-[46px] w-[160px] sm:h-[50px] sm:w-[175px] shrink-0"
+              className="relative block h-[46px] w-[160px] shrink-0 sm:h-[50px] sm:w-[175px]"
             >
               <Image
                 src="/logo.svg"
@@ -80,7 +80,7 @@ export default function Header() {
               aria-label="Primary navigation"
               className="order-3 flex w-full items-center justify-center gap-6 border-t border-white/10 pt-3 md:order-2 md:w-auto md:border-none md:pt-0"
             >
-              {NAV_LINKS.map((link) => {
+              {NAV_LINKS.map(link => {
                 const isActive = pathname.startsWith(link.href);
                 return (
                   <Link
@@ -88,8 +88,8 @@ export default function Header() {
                     href={link.href}
                     className={`text-sm font-medium transition-colors ${
                       isActive
-                        ? "text-[#11B0C8]"
-                        : "text-[#E5E5E5] hover:text-[#11B0C8]"
+                        ? 'text-[#11B0C8]'
+                        : 'text-[#E5E5E5] hover:text-[#11B0C8]'
                     }`}
                   >
                     {link.label}
@@ -101,7 +101,7 @@ export default function Header() {
             <button
               type="button"
               onClick={() => setIsDrawerOpen(true)}
-              className="order-2 md:order-3 inline-flex items-center gap-2 rounded-full bg-[#11B0C8] px-4 py-2 text-sm font-medium text-white shadow-[0_0_16px_rgba(17,176,200,0.22)] transition-colors hover:bg-[#0e96ab] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#11B0C8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1E1E20]"
+              className="order-2 inline-flex items-center gap-2 rounded-full bg-[#11B0C8] px-4 py-2 text-sm font-medium text-white shadow-[0_0_16px_rgba(17,176,200,0.22)] transition-colors hover:bg-[#0e96ab] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#11B0C8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1E1E20] md:order-3"
             >
               <svg
                 className="h-4 w-4 shrink-0"
@@ -151,7 +151,7 @@ export default function Header() {
                   <path d="M12 20.4s-7.2-4.6-9.5-9.1C.8 7.9 2.7 4 6.7 4c2.1 0 3.7 1.1 5.3 2.9C13.6 5.1 15.2 4 17.3 4c4 0 5.9 3.9 4.2 7.3-2.3 4.5-9.5 9.1-9.5 9.1Z" />
                 </svg>
                 <h2 className="text-lg font-bold">
-                  Favorites{" "}
+                  Favorites{' '}
                   <span className="text-sm font-normal text-[#9CA3AF]">
                     ({totalCount})
                   </span>
@@ -180,7 +180,7 @@ export default function Header() {
 
             {/* Tabs */}
             <div className="grid grid-cols-3 gap-2 border-b border-white/10 px-6 py-3">
-              {tabItems.map((tab) => {
+              {tabItems.map(tab => {
                 const isSelected = activeTab === tab.key;
                 return (
                   <button
@@ -189,8 +189,8 @@ export default function Header() {
                     onClick={() => setActiveTab(tab.key)}
                     className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
                       isSelected
-                        ? "bg-[#11B0C8] text-white"
-                        : "bg-[#2D2D30] text-[#E5E5E5] hover:bg-[#3A3A3E]"
+                        ? 'bg-[#11B0C8] text-white'
+                        : 'bg-[#2D2D30] text-[#E5E5E5] hover:bg-[#3A3A3E]'
                     }`}
                   >
                     {tab.label} ({tab.count})
@@ -201,7 +201,7 @@ export default function Header() {
 
             {/* Drawer Content */}
             <div className="flex-1 overflow-y-auto px-6 py-5">
-              {activeTab === "characters" && (
+              {activeTab === 'characters' && (
                 <>
                   {favorites.characters.length === 0 ? (
                     <p className="rounded-2xl bg-[#2D2D30] p-6 text-center text-sm text-[#9CA3AF]">
@@ -209,7 +209,7 @@ export default function Header() {
                     </p>
                   ) : (
                     <ul className="space-y-3">
-                      {favorites.characters.map((char) => (
+                      {favorites.characters.map(char => (
                         <li
                           key={char.id}
                           className="flex items-center gap-3 rounded-2xl bg-[#2D2D30] p-3"
@@ -255,7 +255,7 @@ export default function Header() {
                 </>
               )}
 
-              {activeTab === "episodes" && (
+              {activeTab === 'episodes' && (
                 <>
                   {favorites.episodes.length === 0 ? (
                     <p className="rounded-2xl bg-[#2D2D30] p-6 text-center text-sm text-[#9CA3AF]">
@@ -263,7 +263,7 @@ export default function Header() {
                     </p>
                   ) : (
                     <ul className="space-y-3">
-                      {favorites.episodes.map((ep) => (
+                      {favorites.episodes.map(ep => (
                         <li
                           key={ep.id}
                           className="flex items-center justify-between gap-3 rounded-2xl bg-[#2D2D30] p-4"
@@ -305,7 +305,7 @@ export default function Header() {
                 </>
               )}
 
-              {activeTab === "locations" && (
+              {activeTab === 'locations' && (
                 <>
                   {favorites.locations.length === 0 ? (
                     <p className="rounded-2xl bg-[#2D2D30] p-6 text-center text-sm text-[#9CA3AF]">
@@ -313,7 +313,7 @@ export default function Header() {
                     </p>
                   ) : (
                     <ul className="space-y-3">
-                      {favorites.locations.map((loc) => (
+                      {favorites.locations.map(loc => (
                         <li
                           key={loc.id}
                           className="flex items-center justify-between gap-3 rounded-2xl bg-[#2D2D30] p-4"
@@ -330,7 +330,7 @@ export default function Header() {
                               <p className="mt-1 truncate text-xs text-[#9CA3AF]">
                                 {[loc.type, loc.dimension]
                                   .filter(Boolean)
-                                  .join(" • ")}
+                                  .join(' • ')}
                               </p>
                             )}
                           </Link>

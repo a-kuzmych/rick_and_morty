@@ -1,4 +1,4 @@
-import { Episode } from "@/types/Episode";
+import { Episode } from '@/types/Episode';
 
 interface EpisodeCardProps {
   episode: Episode;
@@ -16,11 +16,11 @@ export function EpisodeCard({
   return (
     <li
       onClick={() => onSelect(episode)}
-      className={`group flex flex-col justify-between gap-4 rounded-xl bg-[#2D2D30] p-4 cursor-pointer transition-all hover:ring-1 hover:ring-[#11B0C8] ${
-        isSelected ? "ring-2 ring-[#11B0C8]" : "ring-1 ring-transparent"
+      className={`group flex cursor-pointer flex-col justify-between gap-4 rounded-xl bg-[#2D2D30] p-4 transition-all hover:ring-1 hover:ring-[#11B0C8] ${
+        isSelected ? 'ring-2 ring-[#11B0C8]' : 'ring-1 ring-transparent'
       }`}
     >
-      <div className="flex items-center gap-2 min-w-0">
+      <div className="flex min-w-0 items-center gap-2">
         <svg
           className="h-4 w-4 shrink-0 text-white"
           viewBox="0 0 24 24"
@@ -44,14 +44,14 @@ export function EpisodeCard({
       <div>
         <button
           type="button"
-          onClick={(e) => {
+          onClick={e => {
             e.stopPropagation();
             onSelect(episode);
           }}
           className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
             isSelected
-              ? "bg-[#11B0C8] text-white hover:bg-[#0e96ab]"
-              : "bg-[#3A3A3E] text-white hover:bg-[#11B0C8]"
+              ? 'bg-[#11B0C8] text-white hover:bg-[#0e96ab]'
+              : 'bg-[#3A3A3E] text-white hover:bg-[#11B0C8]'
           }`}
         >
           <svg

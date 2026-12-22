@@ -1,20 +1,20 @@
-import { Inter } from "next/font/google";
-import Footer from "@/components/layout/Footer";
-import Header from "@/components/layout/Header";
-import LayoutShell from "@/components/layout/LayoutShell";
-import { FavoritesProvider } from "@/context/FavoritesContext";
-import "@/app/globals.css";
+import { Inter } from 'next/font/google';
+import Footer from '@/components/layout/Footer';
+import Header from '@/components/layout/Header';
+import LayoutShell from '@/components/layout/LayoutShell';
+import { FavoritesProvider } from '@/context/FavoritesContext';
+import '@/app/globals.css';
 
 const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "700"],
+  subsets: ['latin'],
+  weight: ['400', '700'],
 });
 
 export const metadata = {
-  title: "Rick and Morty app",
-  description: "Explore the Rick and Morty universe",
+  title: 'Rick and Morty app',
+  description: 'Explore the Rick and Morty universe',
   icons: {
-    icon: "/favicon.svg",
+    icon: '/favicon.svg',
   },
 };
 
@@ -26,7 +26,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${inter.className} min-h-screen flex flex-col bg-[#1E1E20]`}
+        className={`${inter.className} flex min-h-screen flex-col bg-[#1E1E20]`}
       >
         <FavoritesProvider>
           <LayoutShell header={<Header />} footer={<Footer />}>
