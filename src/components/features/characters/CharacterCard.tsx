@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Character } from "@/types/Character";
+import { FavoriteButton } from "@/components/ui/FavoriteButton";
 
 interface CharacterCardProps {
   character: Character;
@@ -35,9 +36,22 @@ export function CharacterCard({
           />
         </div>
 
-        <h3 className="mb-2.5 text-base font-bold text-white truncate">
-          {character.name}
-        </h3>
+        <div className="mb-2.5 flex items-center justify-between gap-2">
+          <h3 className="min-w-0 text-base font-bold text-white truncate">
+            {character.name}
+          </h3>
+          <FavoriteButton
+            type="character"
+            size="sm"
+            item={{
+              id: character.id,
+              name: character.name,
+              image: character.image,
+              status: character.status,
+              species: character.species,
+            }}
+          />
+        </div>
 
         <div className="space-y-1.5 text-xs text-[#E5E5E5]">
           <p className="flex items-center gap-2">
@@ -80,7 +94,13 @@ export function CharacterCard({
               strokeWidth="1.8"
             >
               <circle cx="12" cy="12" r="6" />
-              <ellipse cx="12" cy="12" rx="11" ry="4" transform="rotate(-22 12 12)" />
+              <ellipse
+                cx="12"
+                cy="12"
+                rx="11"
+                ry="4"
+                transform="rotate(-22 12 12)"
+              />
             </svg>
             <span className="truncate">{character.location.name}</span>
           </p>

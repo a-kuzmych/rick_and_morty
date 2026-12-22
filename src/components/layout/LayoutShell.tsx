@@ -14,18 +14,13 @@ export default function LayoutShell({
   children,
 }: LayoutShellProps) {
   const pathname = usePathname();
-cconst hideHeader =
-  pathname === "/" ||
-  pathname.startsWith("/characters") ||
-  pathname.startsWith("/episodes") ||
-  pathname.startsWith("/locations");
-  const hideFooter = pathname === "/";
+  const isHomePage = pathname === "/";
 
   return (
     <>
-      {!hideHeader && header}
+      {!isHomePage && header}
       <main className="flex-1">{children}</main>
-      {!hideFooter && footer}
+      {!isHomePage && footer}
     </>
   );
 }

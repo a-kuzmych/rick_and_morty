@@ -1,6 +1,8 @@
 import { Inter } from "next/font/google";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
+import LayoutShell from "@/components/layout/LayoutShell";
+import { FavoritesProvider } from "@/context/FavoritesContext";
 import "@/app/globals.css";
 
 const inter = Inter({
@@ -23,8 +25,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${inter.className} min-h-screen flex flex-col`}>
-        <main className="flex-1">{children}</main>
+      <body
+        className={`${inter.className} min-h-screen flex flex-col bg-[#1E1E20]`}
+      >
+        <FavoritesProvider>
+          <LayoutShell header={<Header />} footer={<Footer />}>
+            {children}
+          </LayoutShell>
+        </FavoritesProvider>
       </body>
     </html>
   );

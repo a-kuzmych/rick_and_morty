@@ -3,10 +3,10 @@
 import { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
 import { SearchBar } from "@/components/ui/SearchBar";
 import { FilterDropdown } from "@/components/ui/FilterDropdown";
 import { CharactersGrid } from "@/components/features/characters/CharactersGrid";
+import { FavoriteButton } from "@/components/ui/FavoriteButton";
 import PaginationRounded from "@/components/ui/Pagination";
 import { Character } from "@/types/Character";
 
@@ -17,12 +17,19 @@ function getStatusColor(status: string) {
   return "text-gray-400";
 }
 
+function extractLocationId(url: string): number | null {
+  const id = Number(url.split("/").filter(Boolean).pop());
+  return Number.isFinite(id) && id > 0 ? id : null;
+}
+
 function CharactersContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
   const [characters, setCharacters] = useState<Character[]>([]);
-  const [featuredCharacter, setFeaturedCharacter] = useState<Character | null>(null);
+  const [featuredCharacter, setFeaturedCharacter] = useState<Character | null>(
+    null
+  );
   const [searchQuery, setSearchQuery] = useState(searchParams.get("name") || "");
   const [selectedStatus, setSelectedStatus] = useState<string[]>(
     searchParams.get("status")?.split(",").filter(Boolean) || []
@@ -33,16 +40,21 @@ function CharactersContent() {
   const [selectedGender, setSelectedGender] = useState<string[]>(
     searchParams.get("gender")?.split(",").filter(Boolean) || []
   );
-  const [currentPage, setCurrentPage] = useState(Number(searchParams.get("page")) || 1);
+  const [currentPage, setCurrentPage] = useState(
+    Number(searchParams.get("page")) || 1
+  );
   const [totalPages, setTotalPages] = useState(1);
 
   const updateURL = () => {
     const queryParams = new URLSearchParams();
 
     if (searchQuery) queryParams.set("name", searchQuery);
-    if (selectedStatus.length > 0) queryParams.set("status", selectedStatus.join(","));
-    if (selectedSpecies.length > 0) queryParams.set("species", selectedSpecies.join(","));
-    if (selectedGender.length > 0) queryParams.set("gender", selectedGender.join(","));
+    if (selectedStatus.length > 0)
+      queryParams.set("status", selectedStatus.join(","));
+    if (selectedSpecies.length > 0)
+      queryParams.set("species", selectedSpecies.join(","));
+    if (selectedGender.length > 0)
+      queryParams.set("gender", selectedGender.join(","));
     queryParams.set("page", currentPage.toString());
 
     router.push(`?${queryParams.toString()}`);
@@ -67,9 +79,12 @@ function CharactersContent() {
       const queryParams = new URLSearchParams();
       queryParams.set("page", currentPage.toString());
       if (searchQuery) queryParams.set("name", searchQuery);
-      if (selectedStatus.length > 0) queryParams.set("status", selectedStatus.join(","));
-      if (selectedSpecies.length > 0) queryParams.set("species", selectedSpecies.join(","));
-      if (selectedGender.length > 0) queryParams.set("gender", selectedGender.join(","));
+      if (selectedStatus.length > 0)
+        queryParams.set("status", selectedStatus.join(","));
+      if (selectedSpecies.length > 0)
+        queryParams.set("species", selectedSpecies.join(","));
+      if (selectedGender.length > 0)
+        queryParams.set("gender", selectedGender.join(","));
 
       const url = `https://rickandmortyapi.com/api/character?${queryParams.toString()}`;
       const response = await fetch(url);
@@ -85,22 +100,17 @@ function CharactersContent() {
     updateURL();
   }, [searchQuery, selectedStatus, selectedSpecies, selectedGender, currentPage]);
 
+  const originId = featuredCharacter
+    ? extractLocationId(featuredCharacter.origin.url)
+    : null;
+  const locationId = featuredCharacter
+    ? extractLocationId(featuredCharacter.location.url)
+    : null;
+
   return (
     <div className="min-h-screen bg-[#1E1E20] text-white">
-      {/* Top logo bar + Featured character */}
+      {/* Featured character */}
       <section className="mx-auto max-w-[1280px] px-6 md:px-10 pt-8 pb-14">
-        <div className="mb-10 flex items-center justify-between">
-          <Link href="/" className="relative block w-[170px] h-[50px]">
-            <Image
-              src="/logo.svg"
-              alt="Rick and Morty"
-              fill
-              className="object-contain object-left"
-              priority
-            />
-          </Link>
-        </div>
-
         {featuredCharacter && (
           <div className="grid grid-cols-1 lg:grid-cols-[320px_minmax(0,1fr)_auto] gap-8 lg:gap-10 items-start lg:items-end">
             {/* Character Portrait */}
@@ -114,9 +124,22 @@ function CharactersContent() {
 
             {/* Character Info */}
             <div className="flex flex-col gap-5 lg:self-center">
-              <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-white">
-                {featuredCharacter.name}
-              </h1>
+              <div className="flex items-center gap-3">
+                <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-white">
+                  {featuredCharacter.name}
+                </h1>
+                <FavoriteButton
+                  type="character"
+                  size="lg"
+                  item={{
+                    id: featuredCharacter.id,
+                    name: featuredCharacter.name,
+                    image: featuredCharacter.image,
+                    status: featuredCharacter.status,
+                    species: featuredCharacter.species,
+                  }}
+                />
+              </div>
 
               <div className="flex items-center gap-2.5 text-base md:text-lg text-[#E5E5E5]">
                 <svg
@@ -133,14 +156,18 @@ function CharactersContent() {
                 </svg>
                 <span>
                   Appeared in {featuredCharacter.episode.length}{" "}
-                  {featuredCharacter.episode.length === 1 ? "episode" : "episodes"}
+                  {featuredCharacter.episode.length === 1
+                    ? "episode"
+                    : "episodes"}
                 </span>
               </div>
 
               <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-base text-[#E5E5E5]">
                 <span className="inline-flex items-center gap-2">
                   <svg
-                    className={`w-5 h-5 shrink-0 ${getStatusColor(featuredCharacter.status)}`}
+                    className={`w-5 h-5 shrink-0 ${getStatusColor(
+                      featuredCharacter.status
+                    )}`}
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -208,7 +235,7 @@ function CharactersContent() {
 
             {/* Origin & Location Cards */}
             <div className="grid grid-cols-2 gap-4 lg:w-[360px]">
-              <div className="flex flex-col items-center justify-between gap-4 rounded-2xl bg-[#2D2D30] p-5 text-center">
+              <div className="flex flex-col items-center justify-between gap-3 rounded-2xl bg-[#2D2D30] p-5 text-center">
                 <svg
                   className="w-9 h-9 text-white"
                   viewBox="0 0 24 24"
@@ -217,7 +244,13 @@ function CharactersContent() {
                   strokeWidth="1.5"
                 >
                   <circle cx="12" cy="12" r="6" />
-                  <ellipse cx="12" cy="12" rx="11" ry="4" transform="rotate(-22 12 12)" />
+                  <ellipse
+                    cx="12"
+                    cy="12"
+                    rx="11"
+                    ry="4"
+                    transform="rotate(-22 12 12)"
+                  />
                 </svg>
 
                 <div className="space-y-1 min-w-0 w-full">
@@ -243,9 +276,20 @@ function CharactersContent() {
                   </svg>
                   Learn more
                 </Link>
+
+                {originId !== null && (
+                  <FavoriteButton
+                    type="location"
+                    size="md"
+                    item={{
+                      id: originId,
+                      name: featuredCharacter.origin.name,
+                    }}
+                  />
+                )}
               </div>
 
-              <div className="flex flex-col items-center justify-between gap-4 rounded-2xl bg-[#2D2D30] p-5 text-center">
+              <div className="flex flex-col items-center justify-between gap-3 rounded-2xl bg-[#2D2D30] p-5 text-center">
                 <svg
                   className="w-9 h-9 text-white"
                   viewBox="0 0 24 24"
@@ -282,6 +326,17 @@ function CharactersContent() {
                   </svg>
                   Learn more
                 </Link>
+
+                {locationId !== null && (
+                  <FavoriteButton
+                    type="location"
+                    size="md"
+                    item={{
+                      id: locationId,
+                      name: featuredCharacter.location.name,
+                    }}
+                  />
+                )}
               </div>
             </div>
           </div>
