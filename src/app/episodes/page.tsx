@@ -8,6 +8,12 @@ import { SearchBar } from '@/components/ui/SearchBar';
 import { EpisodesGrid } from '@/components/features/episodes/EpisodesGrid';
 import PaginationRounded from '@/components/ui/Pagination';
 import { Episode } from '@/types/Episode';
+import {
+  CalendarIcon,
+  EpisodeCodeIcon,
+  PlayIcon,
+  SmileIcon,
+} from '@/components/ui/icons';
 
 function EpisodesContent() {
   const router = useRouter();
@@ -24,26 +30,21 @@ function EpisodesContent() {
   );
   const [totalPages, setTotalPages] = useState(1);
 
-  const updateURL = () => {
-    const queryParams = new URLSearchParams();
-
-    if (searchQuery) queryParams.set('name', searchQuery);
-    queryParams.set('page', currentPage.toString());
-
-    router.push(`?${queryParams.toString()}`);
-  };
-
   const handleSelectEpisode = (episode: Episode) => {
     setFeaturedEpisode(episode);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   useEffect(() => {
+    const queryParams = new URLSearchParams();
+    queryParams.set('page', currentPage.toString());
+    if (searchQuery) queryParams.set('name', searchQuery);
+
     const fetchEpisodes = async () => {
       setIsLoading(true);
       try {
         const response = await fetch(
-          `https://rickandmortyapi.com/api/episode?name=${searchQuery}&page=${currentPage}`,
+          `https://rickandmortyapi.com/api/episode?${queryParams.toString()}`,
         );
         const data = await response.json();
         if (data.results) {
@@ -65,39 +66,17 @@ function EpisodesContent() {
     };
 
     fetchEpisodes();
-    updateURL();
-  }, [searchQuery, currentPage]);
+    router.replace(`?${queryParams.toString()}`);
+  }, [router, searchQuery, currentPage]);
 
   return (
     <div className="min-h-screen bg-[#1E1E20] text-white">
       {/* Top logo bar + Featured episode */}
       <section className="mx-auto max-w-[1280px] px-6 pb-14 pt-8 md:px-10">
-        <div className="mb-10 flex items-center justify-between">
-          <Link href="/" className="relative block h-[50px] w-[170px]">
-            <Image
-              src="/logo.svg"
-              alt="Rick and Morty"
-              fill
-              className="object-contain object-left"
-              priority
-            />
-          </Link>
-        </div>
-
+ 
         {featuredEpisode && (
           <div className="flex flex-col gap-5 py-4">
-            <svg
-              className="h-11 w-11 text-white"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <rect x="2" y="4" width="20" height="16" rx="3" />
-              <path d="m10 9 5 3-5 3V9Z" />
-            </svg>
+            <PlayIcon className="h-11 w-11 text-white" />
 
             <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl md:text-5xl">
               {featuredEpisode.name}
@@ -105,52 +84,19 @@ function EpisodesContent() {
 
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-base text-[#E5E5E5] md:text-lg">
               <span className="inline-flex items-center gap-2.5">
-                <svg
-                  className="h-5 w-5 shrink-0 text-white"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <rect x="3" y="4" width="18" height="18" rx="2" />
-                  <path d="M16 2v4M8 2v4M3 10h18" />
-                </svg>
+                <CalendarIcon className="h-5 w-5 shrink-0 text-white" />
                 {featuredEpisode.air_date}
               </span>
 
               <span className="inline-flex items-center gap-2.5">
-                <svg
-                  className="h-5 w-5 shrink-0 text-white"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M3 6h14M3 12h10M3 18h10" />
-                  <path d="m16 12 5 3-5 3v-6Z" />
-                </svg>
+                <EpisodeCodeIcon className="h-5 w-5 shrink-0 text-white" />
                 {featuredEpisode.episode}
               </span>
             </div>
 
             <div className="pt-4">
               <p className="inline-flex items-center gap-2.5 text-sm text-[#E5E5E5] md:text-base">
-                <svg
-                  className="h-5 w-5 shrink-0 text-white"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <circle cx="12" cy="12" r="9" />
-                  <path d="M9 10h.01M15 10h.01M8.5 14.5c1.5 1.5 5.5 1.5 7 0" />
-                </svg>
+                <SmileIcon className="h-5 w-5 shrink-0 text-white" />
                 <span>
                   {featuredEpisode.characters.length}{' '}
                   {featuredEpisode.characters.length === 1
@@ -171,18 +117,7 @@ function EpisodesContent() {
       <section className="mx-auto max-w-[1280px] px-6 py-12 md:px-10">
         <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex shrink-0 items-center gap-3">
-            <svg
-              className="h-8 w-8 text-white"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <rect x="2" y="4" width="20" height="16" rx="3" />
-              <path d="m10 9 5 3-5 3V9Z" />
-            </svg>
+            <PlayIcon className="h-8 w-8 text-white" strokeWidth={1.6} />
             <h2 className="text-xl font-bold leading-tight text-white">
               More
               <br />
